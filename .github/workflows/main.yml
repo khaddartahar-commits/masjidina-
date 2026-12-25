@@ -85,11 +85,13 @@ jobs:
               compileOptions {
                   sourceCompatibility = JavaVersion.VERSION_17
                   targetCompatibility = JavaVersion.VERSION_17
+                  isCoreLibraryDesugaringEnabled = true
               }
               kotlinOptions { jvmTarget = "17" }
               buildFeatures { compose = true }
           }
           dependencies {
+              coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
               implementation(platform("androidx.compose:compose-bom:2024.09.00"))
               implementation("androidx.compose.ui:ui")
               implementation("androidx.compose.material3:material3")
@@ -97,6 +99,7 @@ jobs:
               implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.6")
               implementation("androidx.datastore:datastore-preferences:1.1.1")
               implementation("com.batoulapps.adhan:adhan2:0.0.5")
+              implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.1")
               implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
           }
           EOF
@@ -219,6 +222,7 @@ jobs:
           import com.masjidina.app.data.MasjidinaSettings
           import kotlinx.coroutines.Dispatchers
           import kotlinx.coroutines.withContext
+          import kotlinx.datetime.Instant as KxInstant
           import org.json.JSONObject
           import java.net.HttpURLConnection
           import java.net.URL
@@ -241,8 +245,9 @@ jobs:
                   val times = PrayerTimes(coords, DateComponents(date.year, date.monthValue, date.dayOfMonth), params)
                   val fmt = DateTimeFormatter.ofPattern("HH:mm").withZone(zone)
 
-                  fun row(key: String, label: String, instant: Instant): PrayerItem {
-                      val adj = instant.plusSeconds((settings.offsets[key] ?: 0) * 60L)
+                  fun row(key: String, label: String, kxInstant: KxInstant): PrayerItem {
+                      val javaInstant = Instant.ofEpochMilli(kxInstant.toEpochMilliseconds())
+                      val adj = javaInstant.plusSeconds((settings.offsets[key] ?: 0) * 60L)
                       return PrayerItem(key, label, fmt.format(adj))
                   }
                   return listOf(
@@ -491,7 +496,15 @@ jobs:
           set -euo pipefail
           gradle wrapper --gradle-version 8.9 --distribution-type bin
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          set +e
+          ./gradlew assembleDebug --no-daemon --console=plain 2>&1 | tee build.log
+          RC=${PIPESTATUS[0]}
+          set -e
+          if [ "$RC" -ne 0 ]; then
+            echo "=== ERROR SUMMARY ==="
+            grep -E "(^e:|FAILURE:|Execution failed|Unresolved|error:)" build.log | tail -n 30 || true
+            exit "$RC"
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
