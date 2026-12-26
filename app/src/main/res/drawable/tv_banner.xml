@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Deep night gradient backdrop -->
+    <path
+        android:fillColor="#0B192E"
+        android:pathData="M0,0h320v180h-320z" />
+    <!-- Soft dome glow -->
+    <path
+        android:fillColor="#132B4C"
+        android:pathData="M160,12C210,12 250,52 250,102C250,152 210,192 160,192C110,192 70,152 70,102C70,52 110,12 160,12z" />
+    <!-- Mosque silhouette -->
+    <path
+        android:fillColor="#07111F"
+        android:pathData="M0,180L0,150L38,150L38,108L43,96L48,108L48,150L96,150C96,120 124,96 160,82C196,96 224,120 224,150L272,150L272,108L277,96L282,108L282,150L320,150L320,180z" />
+    <!-- Green Dome emblem -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M160,44C144,57 132,70 132,88L188,88C188,70 176,57 160,44z" />
+    <!-- Crescent -->
+    <path
+        android:fillColor="#F5D547"
+        android:pathData="M160,30a7,7 0 1,0 0,14a5.5,5.5 0 1,1 0,-14z" />
+    <!-- Gold horizon bar -->
+    <path
+        android:fillColor="#F5D547"
+        android:pathData="M90,118h140v3h-140z" />
+    <!-- Minimalist bars representing 6 prayers -->
+    <path android:fillColor="#94A3B8" android:pathData="M62,134h24v18h-24z" />
+    <path android:fillColor="#94A3B8" android:pathData="M96,134h24v18h-24z" />
+    <path android:fillColor="#94A3B8" android:pathData="M130,134h24v18h-24z" />
+    <path android:fillColor="#F5D547" android:pathData="M164,132h24v22h-24z" />
+    <path android:fillColor="#94A3B8" android:pathData="M198,134h24v18h-24z" />
+    <path android:fillColor="#94A3B8" android:pathData="M232,134h24v18h-24z" />
+</vector>

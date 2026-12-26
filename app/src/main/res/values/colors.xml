@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="night_sky_top">#0A1526</color>
+    <color name="night_sky_bottom">#10243E</color>
+    <color name="masjid_gold">#F5D547</color>
+    <color name="masjid_emerald">#22C55E</color>
+</resources>
